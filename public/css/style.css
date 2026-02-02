@@ -1,0 +1,222 @@
+/* ===== 全局样式 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a0a;
+  font-family: 'Courier New', monospace;
+  color: #00f3ff;
+  overflow: hidden;
+}
+
+/* ===== 游戏容器 ===== */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  border-radius: 10px;
+  box-shadow: 0 0 50px rgba(0, 243, 255, 0.1);
+}
+
+/* ===== 游戏标题 ===== */
+.game-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  font-size: 12px;
+  color: #ff00ff;
+  letter-spacing: 8px;
+  text-shadow: 0 0 10px #ff00ff;
+  margin-top: -10px;
+}
+
+/* ===== 游戏头部信息 ===== */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+  border-radius: 5px;
+  background: rgba(0, 243, 255, 0.05);
+}
+
+.score-display,
+.high-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-display span:last-child,
+.high-score span:last-child {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* ===== 游戏画布 ===== */
+#gameCanvas {
+  display: block;
+  background: #0a0a0a;
+  border: 2px solid #00f3ff;
+  box-shadow:
+    0 0 10px #00f3ff,
+    0 0 20px #00f3ff,
+    inset 0 0 20px rgba(0, 243, 255, 0.1);
+}
+
+/* ===== 控制按钮 ===== */
+.controls {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.neon-btn {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid #ff00ff;
+  color: #ff00ff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.neon-btn:hover {
+  background: #ff00ff;
+  color: #000;
+  box-shadow:
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff,
+    0 0 40px #ff00ff;
+}
+
+.neon-btn:active {
+  transform: scale(0.95);
+}
+
+.neon-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== 游戏说明 ===== */
+.instructions {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #888;
+}
+
+.instructions p {
+  margin: 5px 0;
+}
+
+.key {
+  display: inline-block;
+  padding: 3px 8px;
+  margin: 0 2px;
+  border: 1px solid #00f3ff;
+  border-radius: 3px;
+  background: rgba(0, 243, 255, 0.1);
+  color: #00f3ff;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.pause-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* ===== 排行榜 ===== */
+.leaderboard {
+  margin-top: 20px;
+  padding: 15px 25px;
+  border: 1px solid rgba(255, 0, 255, 0.3);
+  border-radius: 5px;
+  background: rgba(255, 0, 255, 0.05);
+  min-width: 200px;
+}
+
+.leaderboard h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+#leaderboardList {
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+#leaderboardList li {
+  padding: 5px 10px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 0, 255, 0.1);
+  font-size: 14px;
+}
+
+#leaderboardList li:last-child {
+  border-bottom: none;
+}
+
+/* ===== 滚动条样式 ===== */
+#leaderboardList::-webkit-scrollbar {
+  width: 5px;
+}
+
+#leaderboardList::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+#leaderboardList::-webkit-scrollbar-thumb {
+  background: #ff00ff;
+  border-radius: 3px;
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 650px) {
+  #gameCanvas {
+    width: 100%;
+    height: auto;
+  }
+
+  .game-container {
+    padding: 10px;
+  }
+
+  .game-header {
+    padding: 8px 15px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .neon-btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}

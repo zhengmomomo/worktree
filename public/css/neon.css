@@ -1,0 +1,252 @@
+/* ===== 霓虹文字效果 - 标题 ===== */
+.neon-text-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: #00f3ff;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+  text-shadow:
+    0 0 5px #00f3ff,
+    0 0 10px #00f3ff,
+    0 0 20px #00f3ff,
+    0 0 40px #00aaff,
+    0 0 80px #00aaff;
+  animation: neon-flicker 2s infinite alternate;
+}
+
+@keyframes neon-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    text-shadow:
+      0 0 5px #00f3ff,
+      0 0 10px #00f3ff,
+      0 0 20px #00f3ff,
+      0 0 40px #00aaff,
+      0 0 80px #00aaff;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+/* ===== 霓虹文字效果 - 小 ===== */
+.neon-text-small {
+  font-size: 16px;
+  color: #ff00ff;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 5px #ff00ff,
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff;
+}
+
+/* ===== 霓虹文字效果 ===== */
+.neon-text {
+  font-size: 14px;
+  color: #00f3ff;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 5px #00f3ff,
+    0 0 10px #00f3ff,
+    0 0 20px #00f3ff,
+    0 0 40px #00aaff;
+}
+
+/* ===== 霓虹按钮效果 ===== */
+.neon-btn {
+  position: relative;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 5px #ff00ff,
+    0 0 10px #ff00ff;
+  box-shadow:
+    0 0 5px #ff00ff,
+    0 0 10px #ff00ff,
+    inset 0 0 5px rgba(255, 0, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff00ff, #00f3ff, #ff00ff);
+  z-index: -1;
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.neon-btn:hover {
+  text-shadow: none;
+  box-shadow:
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff,
+    0 0 40px #ff00ff,
+    inset 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.neon-btn:hover::before {
+  opacity: 0.2;
+}
+
+/* ===== 霓虹边框动画 ===== */
+@keyframes border-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 10px #00f3ff,
+      0 0 20px #00f3ff,
+      0 0 30px #00f3ff,
+      inset 0 0 20px rgba(0, 243, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 15px #00f3ff,
+      0 0 30px #00f3ff,
+      0 0 45px #00f3ff,
+      inset 0 0 30px rgba(0, 243, 255, 0.2);
+  }
+}
+
+#gameCanvas {
+  animation: border-glow 3s ease-in-out infinite;
+}
+
+/* ===== 脉冲动画 ===== */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* ===== 闪烁效果 ===== */
+@keyframes blink {
+  0%, 50%, 100% {
+    opacity: 1;
+  }
+  25%, 75% {
+    opacity: 0.3;
+  }
+}
+
+/* ===== 扫描线效果 ===== */
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.3;
+}
+
+/* ===== 霓虹渐变背景 ===== */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(0, 243, 255, 0.03) 0%,
+    rgba(255, 0, 255, 0.02) 50%,
+    transparent 70%
+  );
+  animation: rotate 30s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== 分数数字发光效果 ===== */
+.score-display span:last-child,
+.high-score span:last-child {
+  color: #00ff00;
+  text-shadow:
+    0 0 10px #00ff00,
+    0 0 20px #00ff00,
+    0 0 30px #00ff00;
+  animation: score-pulse 0.5s ease;
+}
+
+@keyframes score-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ===== 暂停状态覆盖层 ===== */
+.pause-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ff00ff;
+  font-size: 36px;
+  font-weight: bold;
+  text-shadow:
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff,
+    0 0 40px #ff00ff;
+  animation: blink 1s infinite;
+  pointer-events: none;
+}
+
+/* ===== 菜单状态覆盖层 ===== */
+.menu-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.menu-overlay h2 {
+  color: #00f3ff;
+  font-size: 32px;
+  text-shadow:
+    0 0 10px #00f3ff,
+    0 0 20px #00f3ff;
+  animation: pulse 2s infinite;
+}
+
+.menu-overlay p {
+  color: #ff00ff;
+  font-size: 18px;
+  margin-top: 15px;
+  text-shadow:
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff;
+  animation: blink 1.5s infinite;
+}

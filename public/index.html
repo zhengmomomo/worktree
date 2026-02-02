@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Snake - 霓虹贪吃蛇</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/neon.css">
+</head>
+<body>
+  <div class="game-container">
+    <!-- 游戏标题 -->
+    <div class="game-title">
+      <h1 class="neon-text-title">NEON SNAKE</h1>
+      <p class="subtitle">CYBERPUNK EDITION</p>
+    </div>
+
+    <!-- 游戏头部信息 -->
+    <div class="game-header">
+      <div class="score-display">
+        <span class="neon-text">SCORE</span>
+        <span id="score">0</span>
+      </div>
+      <div class="high-score">
+        <span class="neon-text">HIGH SCORE</span>
+        <span id="highScore">0</span>
+      </div>
+    </div>
+
+    <!-- 游戏画布 -->
+    <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="startBtn" class="neon-btn">START GAME</button>
+      <button id="pauseBtn" class="neon-btn">PAUSE</button>
+    </div>
+
+    <!-- 游戏说明 -->
+    <div class="instructions">
+      <p>使用 <span class="key">↑</span> <span class="key">↓</span> <span class="key">←</span> <span class="key">→</span> 控制方向</p>
+      <p>或使用 <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span> 键</p>
+      <p class="pause-hint">按 <span class="key">SPACE</span> 暂停/继续</p>
+    </div>
+
+    <!-- 排行榜 -->
+    <div class="leaderboard">
+      <h3 class="neon-text-small">LEADERBOARD</h3>
+      <ul id="leaderboardList">
+        <li>No records yet</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- JavaScript 文件 -->
+  <script src="js/snake.js"></script>
+  <script src="js/food.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
